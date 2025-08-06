@@ -1,174 +1,106 @@
-Financial Data Extractor 📈
+# Financial Data Extractor 📈
 
-A simple yet powerful web application built with Streamlit and LangChain that extracts key financial metrics (Revenue and EPS) from unstructured text like news articles or earnings reports. The app uses the Groq API for incredibly fast AI-powered data extraction.
+An intelligent web application that instantly extracts key financial metrics from unstructured text. Paste in a news article or earnings report, and let AI do the hard work of finding the numbers for you.
 
-<img width="1021" height="488" alt="image" src="https://github.com/user-attachments/assets/4d7ca914-61de-4e0a-915e-bd90da1781be" />
+<img width="1021" height="488" alt="image" src="https://github.com/user-attachments/assets/5dbdc6ac-153d-48f0-9ca0-3c406226e80a" />
 
 
-Features
 
-AI-Powered Extraction: Leverages a Large Language Model (Llama 3 via Groq) to understand context and pull specific data points.
+##  Features
 
-Key Metrics: Extracts 'Actual' and 'Expected' values for Revenue and Earnings Per Share (EPS).
+ **AI-Powered Extraction**: Leverages a Large Language Model (Llama 3 via Groq) to understand context and pull specific data points  
+ **Key Metrics**: Extracts 'Actual' and 'Expected' values for Revenue and Earnings Per Share (EPS)  
+ **Simple & Clean UI**: An intuitive interface built with Streamlit, making it accessible to everyone  
+ **Blazing Fast**: Utilizes the high-speed Groq API for near-instantaneous results  
+ **Structured Output**: Presents the extracted data in a clean, easy-to-read table  
 
-Simple UI: Clean and intuitive user interface built with Streamlit.
+---
 
-Fast & Efficient: Utilizes the high-speed Groq API for near-instantaneous results.
+##  Tech Stack
 
-Structured Output: Presents the extracted data in a clean, easy-to-read table using Pandas.
+| Component       | Technology                     |
+|----------------|---------------------------------|
+| Framework       | Streamlit                      |
+| AI / LLM        | LangChain, Groq API (Llama 3)  |
+| Data Handling   | Pandas                         |
+| Core Language   | Python                         |
+| Environment     | python-dotenv                  |
 
-Tech Stack
+---
 
-Frontend: Streamlit
+##  Getting Started
 
-Backend/Logic: Python
+Follow these steps to set up and run the project on your local machine.
 
-AI/LLM: LangChain with Groq (Llama 3)
+### 1. Prerequisites
 
-Data Handling: Pandas
+Make sure you have **Python 3.8+** installed on your system.
 
-Environment Variables: python-dotenv
+### 2. Clone the Repository
 
-Setup and Installation
-
-Follow these steps to set up and run the project locally.
-
-1. Prerequisites
-
-Python 3.8 or higher
-
-pip package manager
-
-2. Clone the Repository
-code
-Bash
-download
-content_copy
-expand_less
-
+```bash
 git clone https://github.com/Karthik-1221/Financial-Data-Extractor.git
 cd Financial-Data-Extractor
-3. Create a Virtual Environment
+```
+### 3. Set Up a Virtual Environment
 
-It is highly recommended to use a virtual environment to manage project dependencies.
-
-On macOS/Linux:
-
-code
-Bash
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
+```bash
+# For macOS/Linux
 python3 -m venv venv
 source venv/bin/activate
 
-On Windows:
-
-code
-Bash
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
+# For Windows
 python -m venv venv
 .\venv\Scripts\activate
-4. Install Dependencies
+```
+### Install Dependencies
 
-Install all the required libraries using the requirements.txt file.
-
-code
-Bash
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
 pip install -r requirements.txt
-5. Set Up Your API Key
 
-The application requires an API key from Groq to function.
+### Set Up Your API Key
+- Get an API Key: Go to the Groq Console, sign up, and create a new API key.
+- Create .env file: In the project's root directory, create a file named .env.
+- Add the key:
+  GROQ_API_KEY="your_actual_groq_api_key_here"
 
-Get a Groq API Key:
+### Run the Application
 
-Go to the Groq Console.
-
-Sign up or log in.
-
-Navigate to the API Keys section and create a new key. Copy it immediately.
-
-Create a .env file:
-
-In the root directory of the project, create a new file named .env (the leading dot is important).
-
-Add the following line to the file, replacing your_groq_api_key_here with the key you just copied:
-
-code
-Code
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
-GROQ_API_KEY="your_groq_api_key_here"
-▶️ How to Run the App
-
-Once the setup is complete, you can run the Streamlit application with the following command:
-
-code
-Bash
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
 streamlit run app.py
 
-Your web browser should automatically open to the application's URL (usually http://localhost:8501).
+Your browser will automatically open to http://localhost:8501/
 
 📋 How to Use
-
-Launch the application.
-
-Find a financial news article or paragraph containing revenue and EPS figures.
-
-Copy the text and paste it into the text area labeled "Enter financial paragraph:".
-
-Click the "Extract" button.
-
-The extracted data will appear in a table below the button.
-
-Example Text for Testing:
-
-Innovate Corp reported its quarterly earnings today. The company posted revenue of $2.5 billion, surpassing analyst expectations of $2.3 billion. Earnings per share (EPS) came in at $1.10, which was slightly above the forecasted $1.05 per share.
+- Launch the application
+- Find a financial text (like a news snippet or earnings report)
+- Paste it into the "Enter financial paragraph:" text area
+- Click the Extract button
+- View the extracted data in a neat table below
+  
+### Example Text for Testing
+Shares of Global Dynamics Inc. surged 5% in after-hours trading following a strong earnings report. The industrial giant posted a top-line figure of $15.7 billion for the quarter, easily clearing the Wall Street consensus estimate of $15.1 billion. The company's bottom line was also a bright spot, with an actual earnings per share of $2.50. Analysts had been modeling an EPS of $2.40 for the period.
 
 📁 Project Structure
-code
-Code
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
-/financial-data-extractor
-├── .env                  # Stores API keys and other secrets (not committed to Git)
-├── app.py                # Main Streamlit application file (UI)
-├── data_extractor.py     # Contains the LangChain and Groq logic for data extraction
-├── requirements.txt      # Lists all Python package dependencies
-└── README.md             # This file
 
-Future Improvements
+.
+├── .env                # Stores the API key (secret)
+├── app.py              # The main Streamlit application file (UI)
+├── data_extractor.py   # The data extraction logic with LangChain & Groq
+├── requirements.txt    # All project dependencies
+└── README.md           # You are here!
 
-Extract from URL: Add a feature to paste a URL and have the app scrape the article text automatically.
 
-Support More Metrics: Extend the extraction logic to include other key metrics like Net Income, Operating Margin, etc.
+### Future Improvements
+- 🔗 Extract from URL: Add a feature to paste a URL and scrape the article automatically
+- 📊 Support More Metrics: Extend the logic to include Net Income, Operating Margin, etc.
+- 📈 Add Visualizations: Display charts comparing estimated vs. actual results
+- 📂 Batch Processing: Allow uploading a CSV file of paragraphs to extract data in bulk
 
-Add Visualizations: Display charts comparing estimated vs. actual results.
 
-Robust Error Handling: Implement more specific error handling for API failures or if the LLM returns a malformed JSON.
 
-📄 License
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+
+
+
+
+
+
